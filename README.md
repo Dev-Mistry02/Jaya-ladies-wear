@@ -41,7 +41,9 @@ npm run build
 ```
 Deploy `client/dist` to a static host or CDN and set `VITE_API_URL` to the public API URL. Deploy `server` to Node hosting, set production environment variables, and use HTTPS. Configure MongoDB Atlas network access.
 
-For LAN/mobile access, start the Vite development server with the host configured in `client/vite.config.js`, restart the API, and allow ports `5173` and `5000` through the firewall.
+The frontend uses `https://jaya-backend-fofo.onrender.com/api` by default. Set `VITE_API_URL` in `client/.env` only when using a different backend.
+
+For LAN/mobile access to a locally running backend, set `VITE_API_URL` to `http://<computer-lan-ip>:5000/api`, start the Vite development server with the host configured in `client/vite.config.js`, restart the API, and allow ports `5173` and `5000` through the firewall.
 
 ## Environment and secrets
 - Never commit `server/.env`.
