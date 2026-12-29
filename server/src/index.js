@@ -12,7 +12,13 @@ const cloudinaryFolder=process.env.CLOUDINARY_UPLOAD_FOLDER||'jaya-ladies-wear';
 const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:10*1024*1024},fileFilter:(req,file,cb)=>cb(null,['image/jpeg','image/png','image/webp'].includes(file.mimetype))});
 const app=express();
 app.use(helmet());
-app.use(cors({origin:(origin,callback)=>callback(null,!origin||origin==='http://localhost:5173'||origin==='http://172.20.10.8:5173'||process.env.CLIENT_URL===origin)}));
+const allowedOrigins=new Set([
+ 'http://localhost:5173',
+ 'http://172.20.10.8:5173',
+ 'https://jaya-ladies-wear.onrender.com',
+ process.env.CLIENT_URL
+].filter(Boolean));
+app.use(cors({origin:(origin,callback)=>callback(null,!origin||allowedOrigins.has(origin))}));
 app.use(express.json({limit:'10mb'}));
 app.use('/api',rateLimit({windowMs:15*60*1000,max:300}));
 const ok=(res,data,message='Success')=>res.json({success:true,message,data});
