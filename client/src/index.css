@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base{body{@apply bg-cream text-brown font-sans antialiased;} h1,h2,h3{@apply font-serif;} button,a,input,select,textarea{@apply transition-colors duration-200;} }
+.container-wide{@apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10;}
+.section-title{@apply text-3xl sm:text-4xl font-semibold tracking-tight;}
+.eyebrow{@apply text-xs font-semibold uppercase tracking-[.28em] text-rose;}
+.btn-primary{@apply inline-flex items-center justify-center gap-2 bg-brown px-6 py-3 text-sm font-semibold text-white hover:bg-rose;}
+.btn-outline{@apply inline-flex items-center justify-center gap-2 border border-brown px-6 py-3 text-sm font-semibold hover:bg-brown hover:text-white;}
